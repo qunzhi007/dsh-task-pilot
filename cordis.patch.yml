@@ -1,0 +1,29 @@
+# dsh-task-pilot v0.4 bundle patch
+# 安装：在 DSH 会话里用 plugin_manager 的 install_bundle，target 指向本目录。
+# 不要手改 ~/.dsh/profiles/<profile>/package.json 或它的 cordis.patch.yml。
+#
+# 全局档只放「总闸/兜底」；项目级配置全部在项目目录 .dsh-task-pilot/projects/*.json，
+# 由「设置 → 插件 → Task Pilot」面板维护。同一个项目目录可以登记多条，互不覆盖。
+- insert:
+    - id: dsh-task-pilot
+      name: 'dsh-task-pilot'
+      config:
+        # v0.4.19j（用户指令）：影子模式默认不开（全局 false；条目级默认也已改 false）。
+        dryRun: false
+        # 兜底定时（只做补投/静默停摆/人工超时，不主动判完成）
+        pollMs: 5000
+        # 状态与凭据目录：registry.json / secrets.json / entries/<id>/runtime.json
+        # stateDir: '<home>/.dsh/state/dsh-task-pilot'
+        # 飞书 webhook 的环境变量兜底（优先读界面保存的 secrets.json）
+        feishuWebhookEnv: DSH_TASK_PILOT_FEISHU_WEBHOOK
+        feishuTimeoutMs: 8000
+        allowAbsoluteDocOutsideProject: true
+        #
+        # 以下两项在项目级 JSON 里逐项目设置，不在这里写全局值：
+        #   correction.enabled（默认 false；有的项目开、有的关）
+        #   documents.solutionPath / planPath / progressPath（进度必填，插件只读）
+        #   notify.feishu.events / dedupeHours / atAll
+        #   dispatch.mode / dryRun / cooldownMs / silentStallMin / maxDispatchPerTick
+        #   session.autoRotate / rotateEveryRounds / maxSessionRounds / autoRebindOrphan
+        #   （v0.4.35：死配置 session.sessionId 已删；绑定会话 ID 在 runtime.json 的 runtime.sessionId）
+        #

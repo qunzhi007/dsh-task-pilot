@@ -1,0 +1,57 @@
+{
+  "name": "dsh-task-pilot",
+  "version": "0.4.158",
+  "description": "DSH self-driven project pilot: per-project progress monitoring, fixed-instruction next-step dispatch, optional per-project correction, Feishu/DSH human notification, and a plugin-detail config panel.",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "author": "dsh-task-pilot contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qunzhi007/dsh-task-pilot"
+  },
+  "homepage": "https://github.com/qunzhi007/dsh-task-pilot#readme",
+  "keywords": [
+    "dsh-plugin",
+    "workflow",
+    "task-pilot",
+    "progress"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon-180.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/**/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets/icon-180.png",
+    "LICENSE",
+    "README.md"
+  ],
+  "dsh": {
+    "id": "dsh-task-pilot",
+    "name": "Task Pilot",
+    "permissions": "项目进度监控、下一步派发、飞书通知",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1"
+  }
+}

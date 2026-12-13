@@ -1,0 +1,9 @@
+node_modules/
+.dsh-task-pilot/
+.trash/
+.cursor/
+.worktrees/
+tmp-*/
+.tmp-*
+*.log
+.DS_Store

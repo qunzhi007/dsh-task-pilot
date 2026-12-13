@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Task Pilot",
+    "description": "Watches per-project read-only progress documents and dispatches the next fixed instruction into each project's own DSH session. Duplicate project directories are allowed for parallel tasks; correction is off by default and configurable per project. Ships a config panel, Feishu/DSH notifications, stall detection and shadow mode."
+  }
+}
