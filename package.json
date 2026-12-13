@@ -24,6 +24,7 @@
     "./locale/*.json": "./locale/*.json",
     "./icon": "./assets/icon-180.png"
   },
+  "icon": "./assets/icon-180.png",
   "files": [
     "index.js",
     "client.js",
