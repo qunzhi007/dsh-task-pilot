@@ -54,5 +54,45 @@
   "engines": {
     "node": ">=20",
     "dsh": ">=0.2.1"
+  },
+  "dshWorkshop": {
+    "schema": "omdsh-workshop-package/v1",
+    "type": "plugin",
+    "integration": {
+      "protocol": "harness-cordis",
+      "artifact": "index.js"
+    },
+    "install": {
+      "mode": "guided",
+      "adapter": "third-party",
+      "failurePolicy": "manual",
+      "touchesCurrentBeforeActivation": false
+    },
+    "lifecycle": {
+      "activation": "restart-host",
+      "dispose": "supported"
+    },
+    "capability": {
+      "id": "task-pilot-dispatch",
+      "kind": "tool",
+      "invocation": "In a DSH task session, call tp_status to read a project's progress document, then call tp_dispatch to inject the next fixed instruction into that project's own session.",
+      "expected": "tp_status reports the project's real progress state, and tp_dispatch returns the dispatched instruction with the target project id and round."
+    },
+    "permissions": [
+      "fs:read",
+      "fs:write",
+      "process:spawn"
+    ],
+    "compatibility": {
+      "dshVersions": [
+        "0.2.1"
+      ]
+    },
+    "evidence": {
+      "install": null,
+      "failureIsolation": null,
+      "hotReload": null,
+      "remove": null
+    }
   }
 }
