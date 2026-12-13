@@ -1897,7 +1897,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================================================================
-     * v0.4.16「任务领航员 · 任务管理」——插件配置页的主视图。
+     * v0.4.16「Task Pilot · 任务管理」——插件配置页的主视图。
      *
      * 定位（用户要求）：插件配置页只做**所有对话的插件任务管理**：
      *   - 列出全部任务（跨项目/跨对话，不受当前会话限制）
@@ -2147,7 +2147,7 @@ window.__ModuleLoader__.load({
       }
 
       const header = h('div', { className: 'tp-row' },
-        h('span', { className: 'tp-title' }, '任务领航员 · 任务管理',
+        h('span', { className: 'tp-title' }, 'Task Pilot · 任务管理',
           /* v0.4.36：把原来独立成段的两条说明改为标题后的「?」，位置紧贴标签。 */
           h(Tip, { text: '本页能做什么：本页管理所有对话的任务（不受当前会话限制）：查看绑定情况、运行状态、协同对端，并执行删除 / 停用 / 设为当前条目。删除只移除插件里的任务登记，不会删除你的方案/计划/进度文档，也不会关闭对话；需要时可随时重新登记。\n\n任务配置在哪改：每个任务的具体配置（文档绑定、固定指令、模型、纠偏、计划校准、通知等）在该任务的对话里操作：打开对应对话，用右侧的「项目总管」标签；本页不再重复这些设置。' })),
         /* data 未就绪时不显示数量：否则首帧会误导成「0 个任务」 */
@@ -4580,7 +4580,7 @@ window.__ModuleLoader__.load({
             h('span', { className: 'tpdesk-banner-text' },
               '侧栏渲染出错（客户端 v' + CLIENT_VERSION + '）：' + String(renderError && renderError.message || renderError))),
           h('div', { className: 'tpdesk-panel' },
-            h('div', { className: 'tpdesk-hint' }, '请把这段错误信息发给开发，或在插件管理里停用/启用一次「任务领航员」后重试。')),
+            h('div', { className: 'tpdesk-hint' }, '请把这段错误信息发给开发，或在插件管理里停用/启用一次「Task Pilot」后重试。')),
         ])
       }
     }
