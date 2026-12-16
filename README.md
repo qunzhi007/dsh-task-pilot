@@ -1,10 +1,10 @@
 # Task Pilot（`dsh-task-pilot`）
 
-> 一个用于 [DeepSeek Harness](https://github.com/deepseek-ai)（DSH）的插件 / A [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) plugin.
+> **无人值守 · 自动连续执行 · 自动审查 · 自动任务纠偏** —— 让 [DeepSeek Harness](https://github.com/deepseek-ai)（DSH）自管理项目的插件。 / **Unattended · continuous auto-execution · auto-review · auto task-correction** — a [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) plugin for self-managed projects.
 
-**中文**：驱动"自管理项目"——监控每个项目的进度文档，把计划中的下一条固定指令派发到该项目专属的 DSH 会话，并可选地提供逐项目纠偏、审批网关以及飞书 / DSH 通知。你可以让模型通过工具自动完成全部配置，然后手动启动任务链。
+**中文**：配置一次、手动启动，Task Pilot 就会盯着每个项目的进度文档，自动把计划中的下一条指令派发到该项目专属会话，一路连续执行到任务完成——**全程无人值守**。需要时可开启**自动审查**（执行前先由复审模型读取命令 / 脚本并裁定 allow / deny）、**自动任务纠偏**（发现方向偏离先写纠偏说明再修正），并通过飞书 / DSH 通知关键节点。你让模型通过工具自动完成全部配置，然后手动按下启动即可。
 
-**EN**: Drives self-managed projects — it watches each project's progress document, dispatches the next fixed instruction into that project's own DSH session, and optionally provides per-project correction, an approval gateway, and Feishu / DSH notifications. You can let the model configure everything through tools, then start the chain manually.
+**EN**: Configure once, start manually — Task Pilot watches each project's progress document, automatically dispatches the next planned instruction into that project's own session, and keeps running until completion, **fully unattended**. Opt in to **auto-review** (a review model reads commands / scripts and rules allow / deny before execution) and **auto task-correction** (on detected drift it records a correction note then fixes course), plus Feishu / DSH notifications on key events. Let the model configure everything through tools, then just flip the switch.
 
 > 代码版本以 `package.json` 为准（当前 `0.4.158`）/ Code version is defined by `package.json` (currently `0.4.158`).
 
@@ -22,6 +22,24 @@
 | 通知 Notifications | 可选的飞书 webhook / 应用内人工请求、摘要推送。 | Optional Feishu webhook / in-app human requests and digest pushes. |
 | 网页配置面板 Web config panel | 在插件详情页集中管理任务条目、文档路径与开关。 | A plugin-detail page to manage entries, documents, and switches. |
 | 协同 Collaboration | 多条任务通过共享协同文档串行 / 并行推进，带令牌交接。 | Multiple tasks advance in serial / parallel through a shared collaboration document with token handoff. |
+
+---
+
+## 界面截图 Screenshots
+
+**中文**：插件在 DSH 中的主要界面。右侧「项目总管」标签页打开后，顶部常驻运行状态、阶段、轮次、完成进度、空轮/跷跷板、进度水位等宫格，以及「开始 / 暂停 / 继续 / 停止 / 派发下一步」操作条；下方是多页签：
+
+- **会话与日志 Overview**：运行状态总览、逐轮摘要（开始时间、用时、派发原因、进度新增字数、代答/纠偏/校准/阻塞次数与监督模型 token），可展开看本轮带去的补充说明与进度文档新增内容。
+- **任务 Task**：项目目录、方案 / 计划 / 进度三份文档绑定、固定指令全文、派发冷却与会话设置、纠偏 / 计划校准 / 阻塞点裁决。
+- **辅助 / 设置 Settings**：复审模型与审批代答（自动审查规则）、飞书 / DSH 通知、桥接配置、静默停摆告警。
+
+**EN**: The main UI inside DSH. With the right-hand **Project Pilot** tab open, a persistent status grid shows run state, phase, rounds, completion, empty/stuck rounds, and the progress waterline, plus a **Start / Pause / Resume / Stop / Dispatch next** action bar. Below it are tabs:
+
+- **Overview / conversation & logs**: run-state summary and per-round cards (start time, duration, dispatch reason, progress chars added, correction/calibration/block counts, supervisor-model tokens), expandable for details.
+- **Task**: project directory, binding of the solution / plan / progress documents, fixed instruction, dispatch cooldown & session, correction / plan calibration / block-point decision.
+- **Settings / assistant**: review model & approval auto-gate (auto-review rules), Feishu / DSH notifications, bridge config, silent-stall alerts.
+
+> **中文**：各页签的实际界面截图待补充。当前开源仓库尚无可用截图素材——把截图放进 `assets/screenshots/` 后即可在此引用。建议三张：**总览/日志、任务配置、辅助设置**。/ **EN**: Real screenshots of each tab are pending — the public repository has no screenshot assets yet. Drop them into `assets/screenshots/` to reference them here. Suggested three: **Overview/logs, Task config, Settings/assistant**.
 
 ---
 
