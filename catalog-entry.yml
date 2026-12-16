@@ -8,6 +8,6 @@ url: https://github.com/qunzhi007/dsh-task-pilot
 name: qunzhi007/dsh-task-pilot
 category: workflow
 description:
-  en: Tracks each project's progress document in DeepSeek Harness and dispatches the next fixed instruction into that project's own session, with per-project correction, an approval gateway, and Feishu notifications.
-  zh: 在 DeepSeek Harness 中按项目监控进度文档，把下一条固定指令派发到该项目专属会话，并支持逐项目纠偏、审批网关与飞书通知。
+  en: Unattended automation for DeepSeek Harness projects — auto-answers approvals, auto-reviews dangerous scripts, auto-corrects implementation drift, and auto-analyzes progress, dispatching each project's next instruction into its own session.
+  zh: DeepSeek Harness 无人值守自动化插件——自动审批代答、危险脚本自动审查、实施方向自动纠偏、实施情况自动分析，并把每个项目的下一条指令派发到专属会话。
 icon: https://raw.githubusercontent.com/qunzhi007/dsh-task-pilot/main/assets/icon-180.png

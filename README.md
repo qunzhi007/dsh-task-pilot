@@ -1,10 +1,10 @@
 # Task Pilot（`dsh-task-pilot`）
 
-> **无人值守 · 自动连续执行 · 自动审查 · 自动任务纠偏** —— 让 [DeepSeek Harness](https://github.com/deepseek-ai)（DSH）自管理项目的插件。 / **Unattended · continuous auto-execution · auto-review · auto task-correction** — a [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) plugin for self-managed projects.
+> **无人值守自动化完成项目 · 自动审批代答 · 危险脚本自动审查 · 实施方向自动纠偏 · 实施情况自动分析** —— 让 [DeepSeek Harness](https://github.com/deepseek-ai)（DSH）自管理项目的插件。 / **Unattended automation · approval auto-answer · dangerous-script auto-review · direction auto-correction · progress auto-analysis** — a [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) plugin for self-managed projects.
 
-**中文**：配置一次、手动启动，Task Pilot 就会盯着每个项目的进度文档，自动把计划中的下一条指令派发到该项目专属会话，一路连续执行到任务完成——**全程无人值守**。需要时可开启**自动审查**（执行前先由复审模型读取命令 / 脚本并裁定 allow / deny）、**自动任务纠偏**（发现方向偏离先写纠偏说明再修正），并通过飞书 / DSH 通知关键节点。你让模型通过工具自动完成全部配置，然后手动按下启动即可。
+**中文**：配置一次、手动启动，Task Pilot 就会盯着每个项目的进度文档，自动把计划中的下一条指令派发到该项目专属会话，一路连续执行到任务完成——**全程无人值守**。过程中可按需开启：**自动审批代答**（沙箱内自动放行，疑似危险提交复审模型裁定）、**危险脚本自动审查**（执行前先由复审模型读取命令 / 脚本并裁定 allow / deny）、**实施方向自动纠偏**（发现偏离先写纠偏说明再修正）、**实施情况自动分析**（按轮次分析进度并向人汇报卡点），并通过飞书 / DSH 通知关键节点。你让模型通过工具自动完成全部配置，然后手动按下启动即可。
 
-**EN**: Configure once, start manually — Task Pilot watches each project's progress document, automatically dispatches the next planned instruction into that project's own session, and keeps running until completion, **fully unattended**. Opt in to **auto-review** (a review model reads commands / scripts and rules allow / deny before execution) and **auto task-correction** (on detected drift it records a correction note then fixes course), plus Feishu / DSH notifications on key events. Let the model configure everything through tools, then just flip the switch.
+**EN**: Configure once, start manually — Task Pilot watches each project's progress document, automatically dispatches the next planned instruction into that project's own session, and keeps running until completion, **fully unattended**. Opt in to **approval auto-answer** (auto-allow inside the sandbox, escalate suspicious ones to the review model), **dangerous-script auto-review** (a review model reads commands / scripts and rules allow / deny before execution), **direction auto-correction** (on detected drift it records a correction note then fixes course), and **progress auto-analysis** (per-round analysis that reports blockers to the human), plus Feishu / DSH notifications on key events. Let the model configure everything through tools, then just flip the switch.
 
 > 代码版本以 `package.json` 为准（当前 `0.4.158`）/ Code version is defined by `package.json` (currently `0.4.158`).
 
@@ -17,8 +17,11 @@
 | 逐项目任务链 Per-project task chain | 同一项目目录可注册多条任务；每条拥有独立的会话、文档和指令前缀，互不覆盖。 | Register multiple tasks in one project directory; each owns its own session, documents, and instruction prefix, without overwriting one another. |
 | 进度监控 Progress monitoring | 读取任务模型写入进度文档的 `## 进度标记` 段并在面板显示完成百分比。插件只解析和展示，绝不自行估算。 | Reads the `## 进度标记` section the task model appends and shows completion percentage. The plugin only parses and displays — it never estimates. |
 | 固定指令派发 Fixed-instruction dispatch | 把计划中的下一条指令注入已绑定会话，支持冷却时间、静默停摆检测与人工超时提醒。 | Injects the next instruction from the plan into the bound session, with cooldown, silent-stall detection, and human-timeout reminders. |
-| 纠偏 / 计划 / 决策 Correction / planning / decision | 可选的 LLM 驱动纠偏、计划校准与决策建议（默认全关）。 | Optional LLM-driven course correction, plan calibration, and decision advice (all off by default). |
-| 审批网关 Approval gateway | 可选的复审模型，在执行 shell 操作前先读命令 / 脚本并裁定 allow / deny。 | An optional review model that reads command / script files and rules allow / deny before shell operations. |
+| 自动审批代答 Approval auto-answer | 沙箱内的审批请求自动放行，疑似危险项交复审模型裁定，无需人逐次确认。 | Auto-allows approval requests inside the sandbox and escalates suspicious ones to the review model — no per-item human confirmation. |
+| 危险脚本自动审查 Dangerous-script auto-review | 执行 shell 操作前由复审模型读取命令 / 脚本并裁定 allow / deny。 | A review model reads command / script files and rules allow / deny before shell operations. |
+| 实施方向自动纠偏 Direction auto-correction | 发现方向偏离时先写纠偏说明，再由执行模型修正，避免闷头跑偏。 | On detected drift, records a correction note before the model fixes course. |
+| 实施情况自动分析 Progress auto-analysis | 按轮次自动分析进度、纠偏与阻塞点，把结论写回进度文档并通知人。 | Per-round analysis of progress, corrections, and blockers, written back to the progress doc and notified to the human. |
+| 计划校准 Planning / decision | 可选的 LLM 驱动计划校准与阻塞点裁决建议（默认全关）。 | Optional LLM-driven plan calibration and block-point decision advice (off by default). |
 | 通知 Notifications | 可选的飞书 webhook / 应用内人工请求、摘要推送。 | Optional Feishu webhook / in-app human requests and digest pushes. |
 | 网页配置面板 Web config panel | 在插件详情页集中管理任务条目、文档路径与开关。 | A plugin-detail page to manage entries, documents, and switches. |
 | 协同 Collaboration | 多条任务通过共享协同文档串行 / 并行推进，带令牌交接。 | Multiple tasks advance in serial / parallel through a shared collaboration document with token handoff. |
@@ -27,19 +30,25 @@
 
 ## 界面截图 Screenshots
 
-**中文**：插件在 DSH 中的主要界面。右侧「项目总管」标签页打开后，顶部常驻运行状态、阶段、轮次、完成进度、空轮/跷跷板、进度水位等宫格，以及「开始 / 暂停 / 继续 / 停止 / 派发下一步」操作条；下方是多页签：
+**中文**：右侧「项目总管」标签页打开后，顶部常驻运行状态宫格与「开始 / 派发下一步」操作条，下方四个页签分别承载总览、逐轮记录、任务配置与辅助设置。
 
-- **会话与日志 Overview**：运行状态总览、逐轮摘要（开始时间、用时、派发原因、进度新增字数、代答/纠偏/校准/阻塞次数与监督模型 token），可展开看本轮带去的补充说明与进度文档新增内容。
-- **任务 Task**：项目目录、方案 / 计划 / 进度三份文档绑定、固定指令全文、派发冷却与会话设置、纠偏 / 计划校准 / 阻塞点裁决。
-- **辅助 / 设置 Settings**：复审模型与审批代答（自动审查规则）、飞书 / DSH 通知、桥接配置、静默停摆告警。
+**EN**: With the right-hand **Project Pilot** tab open, a persistent status grid sits above four tabs for overview, per-round records, task config, and assistant settings.
 
-**EN**: The main UI inside DSH. With the right-hand **Project Pilot** tab open, a persistent status grid shows run state, phase, rounds, completion, empty/stuck rounds, and the progress waterline, plus a **Start / Pause / Resume / Stop / Dispatch next** action bar. Below it are tabs:
+### 会话与日志 Overview
 
-- **Overview / conversation & logs**: run-state summary and per-round cards (start time, duration, dispatch reason, progress chars added, correction/calibration/block counts, supervisor-model tokens), expandable for details.
-- **Task**: project directory, binding of the solution / plan / progress documents, fixed instruction, dispatch cooldown & session, correction / plan calibration / block-point decision.
-- **Settings / assistant**: review model & approval auto-gate (auto-review rules), Feishu / DSH notifications, bridge config, silent-stall alerts.
+![会话与日志总览](assets/screenshots/overview.png)
 
-> **中文**：各页签的实际界面截图待补充。当前开源仓库尚无可用截图素材——把截图放进 `assets/screenshots/` 后即可在此引用。建议三张：**总览/日志、任务配置、辅助设置**。/ **EN**: Real screenshots of each tab are pending — the public repository has no screenshot assets yet. Drop them into `assets/screenshots/` to reference them here. Suggested three: **Overview/logs, Task config, Settings/assistant**.
+### 逐轮记录 Rounds
+
+![逐轮记录](assets/screenshots/rounds.png)
+
+### 任务配置 Task
+
+![任务配置](assets/screenshots/task.png)
+
+### 辅助设置 Assistant
+
+![辅助设置](assets/screenshots/assist.png)
 
 ---
 
