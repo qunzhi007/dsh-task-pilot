@@ -1,10 +1,10 @@
 # Task Pilot（`dsh-task-pilot`）
 
-> **无人值守自动化完成项目 · 自动审批代答 · 危险脚本自动审查 · 实施方向自动纠偏 · 实施情况自动分析** —— 让 [DeepSeek Harness](https://github.com/deepseek-ai)（DSH）自管理项目的插件。 / **Unattended automation · approval auto-answer · dangerous-script auto-review · direction auto-correction · progress auto-analysis** — a [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) plugin for self-managed projects.
+> **无人值守自动化完成项目 · 自动审批代答 · 危险脚本自动审查 · 实施方向自动纠偏 · 实施情况自动分析 · 上下文过大自动换新会话 · 按方案自动建实施计划 · 项目回收站防误删 · 双项目协同** —— 让 [DeepSeek Harness](https://github.com/deepseek-ai)（DSH）自管理项目的插件。 / **Unattended automation · approval auto-answer · dangerous-script auto-review · direction auto-correction · progress auto-analysis · context-overflow session rotation · plan-from-solution · trash safety · dual-project collaboration** — a [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) plugin for self-managed projects.
 
-**中文**：配置一次、手动启动，Task Pilot 就会盯着每个项目的进度文档，自动把计划中的下一条指令派发到该项目专属会话，一路连续执行到任务完成——**全程无人值守**。过程中可按需开启：**自动审批代答**（沙箱内自动放行，疑似危险提交复审模型裁定）、**危险脚本自动审查**（执行前先由复审模型读取命令 / 脚本并裁定 allow / deny）、**实施方向自动纠偏**（发现偏离先写纠偏说明再修正）、**实施情况自动分析**（按轮次分析进度并向人汇报卡点），并通过飞书 / DSH 通知关键节点。你让模型通过工具自动完成全部配置，然后手动按下启动即可。
+**中文**：配置一次、手动启动，Task Pilot 就会盯着每个项目的进度文档，自动把计划中的下一条指令派发到该项目专属会话，一路连续执行到任务完成——**全程无人值守**。过程中可按需开启：**自动审批代答**（沙箱内自动放行，疑似危险提交复审模型裁定）、**危险脚本自动审查**（执行前先由复审模型读取命令 / 脚本并裁定 allow / deny）、**实施方向自动纠偏**（发现偏离先写纠偏说明再修正）、**实施情况自动分析**（按轮次分析进度并向人汇报卡点）、**上下文过大自动换新会话**（上下文压力超阈值或上游报「过大」时自动新建会话并续派）、**按方案自动建实施计划**（根据项目方案文档自动生成可执行的实施计划）、**项目回收站防误删**（删除一律移入项目自己的 `.trash`，按日期归档、滚动保留，误删可找回）、**双项目协同**（多个任务共享协同文档，支持串行令牌交接与并行推进），并通过飞书 / DSH 通知关键节点。你可以让模型通过工具自动完成全部配置（见下方「快速开始」里要读的配置指南），然后手动按下启动即可。
 
-**EN**: Configure once, start manually — Task Pilot watches each project's progress document, automatically dispatches the next planned instruction into that project's own session, and keeps running until completion, **fully unattended**. Opt in to **approval auto-answer** (auto-allow inside the sandbox, escalate suspicious ones to the review model), **dangerous-script auto-review** (a review model reads commands / scripts and rules allow / deny before execution), **direction auto-correction** (on detected drift it records a correction note then fixes course), and **progress auto-analysis** (per-round analysis that reports blockers to the human), plus Feishu / DSH notifications on key events. Let the model configure everything through tools, then just flip the switch.
+**EN**: Configure once, start manually — Task Pilot watches each project's progress document, automatically dispatches the next planned instruction into that project's own session, and keeps running until completion, **fully unattended**. Opt in to **approval auto-answer** (auto-allow inside the sandbox, escalate suspicious ones to the review model), **dangerous-script auto-review** (a review model reads commands / scripts and rules allow / deny before execution), **direction auto-correction** (on detected drift it records a correction note then fixes course), **progress auto-analysis** (per-round analysis that reports blockers to the human), **context-overflow session rotation** (auto-creates a fresh session when context pressure crosses the threshold or the upstream reports overflow), **plan-from-solution** (generates an executable implementation plan from the project's solution document), **trash safety** (deletions always move into the project's own `.trash`, dated and rotated so mistakes are recoverable), and **dual-project collaboration** (multiple tasks share a collaboration document with serial token handoff or parallel progress), plus Feishu / DSH notifications on key events. Let the model configure everything through tools (see the configuration guide in Quick start below), then just flip the switch.
 
 > 代码版本以 `package.json` 为准（当前 `0.4.158`）/ Code version is defined by `package.json` (currently `0.4.158`).
 
@@ -21,10 +21,13 @@
 | 危险脚本自动审查 Dangerous-script auto-review | 执行 shell 操作前由复审模型读取命令 / 脚本并裁定 allow / deny。 | A review model reads command / script files and rules allow / deny before shell operations. |
 | 实施方向自动纠偏 Direction auto-correction | 发现方向偏离时先写纠偏说明，再由执行模型修正，避免闷头跑偏。 | On detected drift, records a correction note before the model fixes course. |
 | 实施情况自动分析 Progress auto-analysis | 按轮次自动分析进度、纠偏与阻塞点，把结论写回进度文档并通知人。 | Per-round analysis of progress, corrections, and blockers, written back to the progress doc and notified to the human. |
-| 计划校准 Planning / decision | 可选的 LLM 驱动计划校准与阻塞点裁决建议（默认全关）。 | Optional LLM-driven plan calibration and block-point decision advice (off by default). |
+| 上下文过大自动换新会话 Context-overflow session rotation | 上下文压力超阈值或上游报「过大」时，自动新建会话并续派，避免长跑任务卡死在满上下文会话里。 | Auto-creates a fresh session and resumes dispatch when context pressure crosses the threshold or the upstream reports overflow, so long runs never stall on a full-context session. |
+| 按方案自动建实施计划 Plan-from-solution | 由模型先读项目方案、产出可行性分析与问题，再自动写入可执行的实施计划文档（`tp_plan`）。 | The model reads the project solution, produces a feasibility analysis with questions, then writes an executable implementation plan (`tp_plan`). |
+| 计划校准与裁决 Planning / decision | 可选的 LLM 驱动计划校准与阻塞点裁决建议（默认全关）。 | Optional LLM-driven plan calibration and block-point decision advice (off by default). |
+| 项目回收站防误删 Trash safety | 所有删除都移入当前项目自己的 `.trash`，按日期归档、滚动保留，误删可找回。 | Every deletion moves into the current project's own `.trash`, dated and rotated, so mistakes are recoverable. |
 | 通知 Notifications | 可选的飞书 webhook / 应用内人工请求、摘要推送。 | Optional Feishu webhook / in-app human requests and digest pushes. |
 | 网页配置面板 Web config panel | 在插件详情页集中管理任务条目、文档路径与开关。 | A plugin-detail page to manage entries, documents, and switches. |
-| 协同 Collaboration | 多条任务通过共享协同文档串行 / 并行推进，带令牌交接。 | Multiple tasks advance in serial / parallel through a shared collaboration document with token handoff. |
+| 双项目协同 Dual-project collaboration | 多个任务通过共享协同文档串行（令牌交接）/ 并行推进，插件可托管 `<项目>/协同.md`。 | Multiple tasks advance in serial (token handoff) / parallel through a shared collaboration document, which the plugin can host at `<project>/协同.md`. |
 
 ---
 
@@ -79,7 +82,12 @@
 
 **EN**: This is the least-effort path. In a DSH session with the plugin installed, describe what you want in natural language and let the model configure it, then you decide when to start.
 
+> **模型配置时要读的文件 / What the model reads to configure**：让模型配置前，先让它调用 `tp_config` 工具、`action="guide"`——这会原样返回插件自带的 **《模型自助配置指南》**。模型按其中「先 `get` 看现状 → 再 `set` 修改 → 改完 `get` 核对」的顺序操作；涉及目标 / 文档 / 指令前缀变动时返回 `requiresConfirm: "CACHE-MISS"`，需你确认一次缓存失效。该指南的源文档是开发仓库的 `docs/18-模型自助配置指南.md`，随插件发布时内嵌在 `lib/model-guide.js`，两者内容一致。
+>
+> **EN**: Before configuring, have the model call the `tp_config` tool with `action="guide"` — this returns the plugin's built-in **Model Self-Configuration Guide** verbatim. The model follows "first `get` to inspect → then `set` → then `get` again to verify"; changes to goal / documents / instruction prefix return `requiresConfirm: "CACHE-MISS"` and need your one-time confirmation. The guide's source document is `docs/18-模型自助配置指南.md` in the dev repo, embedded as `lib/model-guide.js` in the release; both are identical.
+
 1. **让模型配置 / Let the model configure**
+   - "按模型自助配置指南配置这个任务：读一下 `tp_config action=guide`，然后为当前项目建任务。" → 模型先读指南，再调用 `tp_projects add` + `tp_config set` 完成登记与文档绑定。
    - "为当前项目建一个任务，目标是把这份计划做完，进度文档用 `docs/进度.md`。" → 模型会调用 `tp_projects add` + `tp_config set` 完成登记与文档绑定。
    - "帮我生成标准固定指令。" → `tp_config action="instruction-generate"`（改前缀需 `confirm:"CACHE-MISS"`）。
    - 模型改目标 / 文档 / 指令后会返回 `requiresConfirm: "CACHE-MISS"`，需确认一次缓存失效。
